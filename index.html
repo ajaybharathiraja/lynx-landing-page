@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#021917" />
 <meta name="description" content="Lynx — school management by DAFT Labs. One login, four portals: Principal, Coordinator, Teacher, Parent — with fee management built in." />
 <link rel="icon" href="data:," />
 <title>Lynx — One Login. Four Portals.</title>
@@ -13,10 +14,10 @@
 <style>
   /* ================= TOKENS ================= */
   :root{
-    --bg:#050b1d; --bg2:#08122b; --navy:#0b1b3f;
-    --gold:#e8b64c; --gold2:#f6d488; --teal:#2dd4bf; --emerald:#34d399; --violet:#8b7cf6; --rose:#ff8f8f;
-    --ink:#f4f7ff; --muted:#a7b4d4; --faint:#7286ad;
-    --line:rgba(255,255,255,.09); --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.09);
+    --bg:#021917; --bg2:#03231f; --navy:#05302b;
+    --gold:#e8b64c; --gold2:#f6d488; --teal:#2dd4bf; --emerald:#34d399; --violet:#e0a458; --rose:#f2b263;
+    --ink:#f7f3e8; --muted:#a8c4bb; --faint:#7fa79c;
+    --line:rgba(246,212,136,.16); --glass:rgba(180,240,225,.05); --glass2:rgba(180,240,225,.1);
     --nav-h:68px; --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -36,7 +37,7 @@
   .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
   .eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
   /* giant ghost word drifting behind sections */
-  .ghost{position:absolute;top:34px;left:0;font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(5rem,17vw,14rem);line-height:1;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;user-select:none;will-change:transform}
+  .ghost{position:absolute;top:34px;left:0;font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(5rem,17vw,14rem);line-height:1;letter-spacing:.01em;color:transparent;-webkit-text-stroke:1.5px rgba(232,182,76,.1);white-space:nowrap;pointer-events:none;user-select:none;will-change:transform}
 
   /* ================= BUTTONS / NAV ================= */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 30px;border-radius:999px;font-weight:800;font-size:1rem;transition:box-shadow .35s,background .3s,border-color .3s;will-change:transform}
@@ -45,7 +46,7 @@
   .btn-gold:hover{box-shadow:0 20px 48px -12px rgba(232,182,76,.8)}
   .btn-ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
   .btn-ghost:hover{background:var(--glass2);border-color:rgba(255,255,255,.24)}
-  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:60;display:flex;align-items:center;background:linear-gradient(180deg,rgba(5,11,29,.9),rgba(5,11,29,.55));backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:60;display:flex;align-items:center;background:linear-gradient(180deg,rgba(2,25,23,.9),rgba(2,25,23,.55));backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
   .nav .wrap{display:flex;align-items:center;gap:32px}
   .brand{display:flex;align-items:center;gap:11px;font-family:"Sora",sans-serif;font-weight:800;font-size:1.32rem}
   .brand small{display:block;font-family:"Manrope",sans-serif;font-size:.57rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);line-height:1.2}
@@ -60,9 +61,9 @@
   .hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:calc(var(--nav-h) + 44px) 0 90px;
     background:radial-gradient(900px 560px at 84% 6%,rgba(45,212,191,.15),transparent 60%),
       radial-gradient(820px 620px at 6% 92%,rgba(232,182,76,.14),transparent 60%),
-      radial-gradient(700px 520px at 55% 45%,rgba(16,36,90,.55),transparent 65%),
+      radial-gradient(700px 520px at 55% 45%,rgba(6,64,58,.55),transparent 65%),
       linear-gradient(180deg,var(--bg2),var(--bg))}
-  .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;
+  .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(246,212,136,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(246,212,136,.05) 1px,transparent 1px);background-size:56px 56px;
     -webkit-mask-image:radial-gradient(78% 68% at 50% 42%,#000 28%,transparent 100%);mask-image:radial-gradient(78% 68% at 50% 42%,#000 28%,transparent 100%)}
   .blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;pointer-events:none;will-change:transform}
   .blob-a{width:450px;height:450px;right:-130px;top:-100px;background:radial-gradient(circle at 35% 35%,rgba(45,212,191,.5),transparent 65%);animation:blobFloat 13s ease-in-out infinite alternate}
@@ -100,20 +101,20 @@
   @keyframes phoneFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
   .phone-flip{transform-style:preserve-3d;will-change:transform}
   .phone{position:relative;width:var(--pw,302px);aspect-ratio:302/618;border-radius:46px;padding:11px;flex:none;
-    background:linear-gradient(150deg,#3a4767,#0d1730 38%,#060d22 70%,#2a3757);
-    box-shadow:0 50px 100px -28px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 2px rgba(255,255,255,.05)}
-  .phone::before,.phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#46557c}
+    background:linear-gradient(150deg,#2e5a52,#072c28 38%,#031a17 70%,#1d463f);
+    box-shadow:0 50px 100px -28px rgba(0,0,0,.85),0 0 0 1px rgba(232,182,76,.28),inset 0 0 0 2px rgba(255,255,255,.05)}
+  .phone::before,.phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#3a6b60}
   .phone::before{top:21%;height:10%} .phone::after{top:33%;height:15%}
   .phone-glow{position:absolute;inset:auto 6% -36px 6%;height:72px;border-radius:50%;background:radial-gradient(ellipse,rgba(45,212,191,.42),transparent 70%);filter:blur(22px);z-index:-1;animation:glowPulse 6s ease-in-out infinite}
   @keyframes glowPulse{0%,100%{opacity:.6;transform:scaleX(1)}50%{opacity:1;transform:scaleX(.85)}}
-  .screen{position:absolute;inset:11px;border-radius:37px;overflow:hidden;background:linear-gradient(175deg,#0e2050,#081233 55%,#060d26);opacity:0;visibility:hidden;transition:opacity .16s linear,visibility 0s .16s}
+  .screen{position:absolute;inset:11px;border-radius:37px;overflow:hidden;background:linear-gradient(175deg,#0a3d37,#052a26 55%,#03201c);opacity:0;visibility:hidden;transition:opacity .16s linear,visibility 0s .16s}
   .screen.active{opacity:1;visibility:visible;transition:opacity .16s linear}
-  .screen::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:29%;height:24px;border-radius:999px;background:#04081a;z-index:5}
+  .screen::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:29%;height:24px;border-radius:999px;background:#021210;z-index:5}
   .screen-inner{position:absolute;inset:0;padding:52px 18px 16px;display:flex;flex-direction:column;gap:12px}
   .scr-top{display:flex;align-items:center;gap:11px}
   .avatar{width:42px;height:42px;border-radius:14px;flex:none;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;font-size:.92rem;color:#14100a;background:linear-gradient(135deg,var(--gold2),var(--gold))}
   .avatar.teal{background:linear-gradient(135deg,#7ef0dd,var(--teal));color:#04302a}
-  .avatar.violet{background:linear-gradient(135deg,#c4b9ff,var(--violet));color:#241a5e}
+  .avatar.violet{background:linear-gradient(135deg,#f5d3a0,var(--violet));color:#3d2708}
   .avatar.green{background:linear-gradient(135deg,#9bf0c6,var(--emerald));color:#06381f}
   .scr-hello{font-size:.7rem;color:var(--faint);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
   .scr-role{font-family:"Sora",sans-serif;font-weight:700;font-size:1.01rem;line-height:1.25}
@@ -139,7 +140,7 @@
   .scr-tile b{font-size:.82rem;display:block;line-height:1.3}
   .scr-tile span{font-size:.7rem;color:var(--muted)}
   .pill{display:inline-flex;padding:3px 10px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:color-mix(in srgb,var(--c,var(--gold)) 20%,transparent);color:var(--c,var(--gold2))}
-  .bubble{max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 5px;background:var(--glass2);border:1px solid var(--line);font-size:.78rem;color:#dbe5ff;line-height:1.5}
+  .bubble{max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 5px;background:var(--glass2);border:1px solid var(--line);font-size:.78rem;color:#e9f2e4;line-height:1.5}
   .bubble.me{align-self:flex-end;border-radius:16px 16px 5px 16px;background:linear-gradient(130deg,rgba(232,182,76,.32),rgba(45,212,191,.22));border-color:rgba(232,182,76,.35)}
   .voice{display:flex;align-items:center;gap:9px}
   .voice .play{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241703}
@@ -160,7 +161,7 @@
   .scr-nav span.on{color:var(--gold2)}
   /* floating cards + rotating badge around hero phone */
   .float-card{position:absolute;z-index:6;display:flex;gap:11px;align-items:center;padding:13px 16px;border-radius:17px;max-width:248px;
-    background:rgba(13,26,58,.85);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);
+    background:rgba(4,42,38,.88);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);
     box-shadow:0 26px 50px -18px rgba(0,0,0,.75);opacity:0;transform:translateY(16px) scale(.92);transition:all .65s var(--ease);pointer-events:none}
   .float-card.show{opacity:1;transform:none}
   .float-card .ic{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
@@ -211,7 +212,7 @@
   .portal-row:hover .go{background:var(--c);border-color:transparent;color:#10131f;transform:rotate(-38deg)}
 
   /* ================= PINNED STORY ================= */
-  .story{height:430vh;background:radial-gradient(900px 560px at 78% 40%,rgba(16,36,90,.65),transparent 65%),var(--bg2);border-block:1px solid var(--line)}
+  .story{height:430svh;background:radial-gradient(900px 560px at 78% 40%,rgba(6,64,58,.65),transparent 65%),var(--bg2);border-block:1px solid var(--line)}
   .story-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
   .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
   .story-copy{position:relative}
@@ -234,7 +235,7 @@
   .story .phone{--pw:min(270px,74vw)}
 
   /* ================= COVERFLOW ================= */
-  .showcase{padding:130px 0 120px;overflow:hidden;background:radial-gradient(920px 540px at 50% 26%,rgba(16,36,90,.7),transparent 65%)}
+  .showcase{padding:130px 0 120px;overflow:hidden;background:radial-gradient(920px 540px at 50% 26%,rgba(6,64,58,.7),transparent 65%)}
   .showcase .head{text-align:center}
   .showcase .sec-sub{margin-inline:auto}
   .cf-stage{position:relative;height:668px;margin-top:56px;perspective:1600px;touch-action:pan-y;cursor:grab}
@@ -269,7 +270,7 @@
   .fees-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
   .fees h2{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800;margin:18px 0 16px}
   .fees .lead{color:var(--muted);font-size:1.12rem;max-width:450px}
-  .fee-panel{border-radius:28px;padding:30px;background:rgba(10,20,48,.74);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 42px 84px -34px rgba(0,0,0,.85)}
+  .fee-panel{border-radius:28px;padding:30px;background:rgba(4,40,36,.78);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 42px 84px -34px rgba(0,0,0,.85)}
   .fee-head{display:flex;align-items:center;gap:13px}
   .fee-head .ic{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:rgba(52,211,153,.16);color:var(--emerald);border:1px solid rgba(52,211,153,.32)}
   .fee-head .ic svg{width:23px;height:23px}
@@ -300,11 +301,11 @@
   .demo h2{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800;margin:18px 0 16px}
   .demo .lead{color:var(--muted);font-size:1.12rem;max-width:430px}
   .demo-points{margin-top:32px;display:grid;gap:14px;list-style:none}
-  .demo-points li{display:flex;gap:12px;align-items:center;color:#cfdaf5;font-weight:600}
+  .demo-points li{display:flex;gap:12px;align-items:center;color:#d7e6da;font-weight:600}
   .demo-points svg{width:20px;height:20px;color:var(--emerald);flex:none}
-  form.demo-form{border-radius:28px;padding:34px;background:rgba(10,20,48,.74);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 42px 84px -34px rgba(0,0,0,.85)}
+  form.demo-form{border-radius:28px;padding:34px;background:rgba(4,40,36,.78);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 42px 84px -34px rgba(0,0,0,.85)}
   .field{margin-bottom:16px}
-  .field label{display:block;font-weight:800;font-size:.83rem;letter-spacing:.04em;margin-bottom:8px;color:#cfdaf5}
+  .field label{display:block;font-weight:800;font-size:.83rem;letter-spacing:.04em;margin-bottom:8px;color:#d7e6da}
   .field input,.field select{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:.97rem;min-height:50px;transition:border-color .3s,background .3s}
   .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.08)}
   .field select option{background:var(--navy);color:var(--ink)}
@@ -314,7 +315,7 @@
   .form-summary.show{display:block;animation:popIn .55s var(--ease)}
   @keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
   .form-summary h4{font-family:"Sora",sans-serif;font-size:.98rem;margin-bottom:8px;color:#9bf0c6}
-  .form-summary pre{white-space:pre-wrap;font:inherit;font-size:.89rem;color:#dbe5ff;line-height:1.65}
+  .form-summary pre{white-space:pre-wrap;font:inherit;font-size:.89rem;color:#e9f2e4;line-height:1.65}
   .form-summary .btn{margin-top:15px;padding:10px 20px;font-size:.88rem}
   footer{border-top:1px solid var(--line);padding:48px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .foot{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
@@ -381,6 +382,240 @@
     .orbit-badge .ring{animation:none}
   }
 </style>
+
+<style>
+  /* ================= DEEP TEAL + GOLD FINISH + MOBILE FIT ================= */
+  html{-webkit-text-size-adjust:100%}
+  a,button,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#021917}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#0a4a42,#8a6420);border-radius:99px;border:2px solid #021917}
+  .phone,.float-card{text-align:left}
+  .nav{height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+  html{scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 16px)}
+
+  @media(max-width:1020px){
+    .story .phone{--pw:min(250px,42vw)}
+    .cf-stage{height:616px}
+    .fees .lead,.demo .lead{max-width:560px}
+  }
+
+  @media(max-width:760px){
+    :root{--nav-h:60px}
+    .wrap{width:min(1180px,100% - 32px)}
+    .nav .wrap{gap:14px}
+    .brand{font-size:1.16rem;gap:9px}
+    .brand small{font-size:.52rem}
+    .logo-mark{width:35px;height:35px}
+    .nav .btn{padding:10px 18px;font-size:.92rem;min-height:42px;white-space:nowrap}
+    h1,h2{text-wrap:balance}
+    .sec-title{font-size:clamp(1.95rem,8.6vw,2.6rem)}
+    .sec-sub{font-size:1rem}
+    .portals,.showcase,.features,.demo,.fees{padding:74px 0}
+    .ghost{font-size:clamp(3.6rem,19vw,6rem);top:22px}
+    .eyebrow{font-size:.7rem;letter-spacing:.17em}
+
+    /* hero: copy, then phone, then the portal chips right under it */
+    .hero{min-height:0;padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 26px) 0 56px}
+    .hero-inner{display:flex;flex-direction:column;align-items:center;gap:0}
+    .hero-inner>div:first-child{display:contents}
+    .hero-badge{order:1;font-size:.78rem;padding:7px 14px}
+    .hero h1{order:2;font-size:clamp(2.05rem,10.6vw,2.75rem);line-height:1.06;margin:20px 0 13px}
+    .hero-sub{order:3;font-size:1rem;max-width:400px}
+    .hero-ctas{order:4;width:100%;max-width:420px;flex-wrap:nowrap;gap:11px;margin:24px 0 6px}
+    .hero-ctas .btn{flex:1 1 0;padding:14px 12px;font-size:.95rem;min-height:50px;white-space:nowrap}
+    .hero .phone-stage{order:5;width:100%;padding:26px 0 10px}
+    .hero .phone{--pw:min(264px,70vw)}
+    .portal-chips{order:6;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px;margin-top:14px}
+    .portal-chip{justify-content:center;min-height:46px;padding:11px 8px;font-size:.9rem}
+    .hero-note{order:7;margin-top:13px;font-size:.8rem}
+    .hero .phone-stage{padding-top:66px}
+    .float-card{left:50%;right:auto;top:2px;max-width:min(252px,78vw);padding:11px 15px;gap:10px;transform:translate(-50%,10px) scale(.94)}
+    .float-card.show{transform:translate(-50%,0)}
+    .float-card .ic{width:34px;height:34px;border-radius:10px}
+    .float-card b{font-size:.79rem}
+    .float-card span{font-size:.69rem}
+    .fc-1,.fc-2{top:2px;left:50%;right:auto;bottom:auto}
+    .orbit-badge{width:86px;height:86px;left:0;bottom:-4px}
+
+    .marquee{padding:16px 0}
+    .marquee-track span{font-size:.94rem;gap:22px;padding-right:22px}
+
+    /* portal rows */
+    .portal-rows{margin-top:44px}
+    .portal-row{grid-template-columns:50px 1fr 44px;gap:15px;padding:23px 4px}
+    .portal-row .ic{width:50px;height:50px;border-radius:15px}
+    .portal-row .ic svg{width:24px;height:24px}
+    .portal-row h3{font-size:1.34rem}
+    .portal-row p{font-size:.93rem}
+    .portal-row .go{width:44px;height:44px}
+    .portal-row:hover{padding-left:8px}
+
+    /* pinned story: compact copy so copy + phone fit one phone screen */
+    .story-grid{gap:14px}
+    .story-copy{text-align:left;width:100%}
+    .story-swap{display:grid;grid-template-columns:auto 1fr;column-gap:17px;align-items:center}
+    .story-count{grid-row:1/3;font-size:3.1rem}
+    .story-name{font-size:1.95rem;margin:0}
+    .story-line{font-size:.99rem;margin-top:3px}
+    .story-tags{grid-column:1/-1;justify-content:flex-start;margin-top:15px;gap:8px}
+    .story-tags span{padding:7px 13px;font-size:.8rem}
+    .story-progress{justify-content:flex-start;margin-top:16px;gap:10px}
+    .story-dots button{width:42px;height:40px}
+    .story .phone{--pw:min(236px,62vw)}
+
+    /* coverflow sized off the phone itself */
+    .cf-stage{height:calc(min(264px,70vw) * 2.046 + 30px);margin-top:40px}
+    .cf-phone{--pw:min(264px,70vw)}
+    .cf-label{min-height:66px}
+    .cf-label h3{font-size:1.32rem}
+    .cf-label p{font-size:.95rem}
+    .cf-controls{margin-top:14px;gap:12px}
+    .cf-arrow{width:50px;height:50px}
+    .cf-dot{width:38px;height:40px}
+
+    /* feature chips */
+    .chip-cloud{gap:10px;margin-top:40px}
+    .fchip{padding:12px 18px;font-size:.93rem;gap:9px}
+    .fchip svg{width:19px;height:19px}
+    .fchip.big{font-size:1.02rem;padding:14px 22px}
+
+    /* fees + demo */
+    .fees-grid,.demo-grid{gap:38px}
+    .fees h2,.demo h2{font-size:clamp(2.05rem,9.4vw,2.9rem)}
+    .fees .lead,.demo .lead{font-size:1.02rem}
+    .demo-points{gap:12px;margin-top:24px}
+    .demo-points li{font-size:.97rem;align-items:flex-start}
+    .demo-points svg{margin-top:2px}
+    .fee-panel{padding:22px 16px;border-radius:24px}
+    .fee-head h3{font-size:1.06rem}
+    .fee-tabs{margin-top:19px}
+    .fee-tab{min-height:44px;font-size:.86rem;padding:10px 6px}
+    .fee-collect b{font-size:1.65rem}
+    .fee-row{padding:12px 13px;gap:11px}
+    .fee-row b{font-size:.9rem}
+    .fee-row .amt b{font-size:.92rem;white-space:nowrap}
+    .fee-note{font-size:.86rem;padding:13px 14px}
+    form.demo-form{padding:22px 16px;border-radius:24px}
+    .field input,.field select{font-size:16px;padding:13px 14px;min-height:52px}
+    form.demo-form .btn{min-height:52px}
+    .foot{gap:18px}
+    .foot-links{margin-left:0;gap:20px}
+    .foot-links a{padding:8px 0}
+  }
+
+  /* small phones */
+  @media(max-width:400px){
+    .wrap{width:min(1180px,100% - 28px)}
+    .nav .btn{padding:9px 15px;font-size:.88rem}
+    .hero-ctas .btn{font-size:.9rem;padding:13px 8px}
+    .portal-row{grid-template-columns:46px 1fr 40px;gap:12px}
+    .portal-row .ic{width:46px;height:46px}
+    .portal-row h3{font-size:1.22rem}
+    .portal-row p{font-size:.88rem}
+    .portal-row .go{width:40px;height:40px}
+    .float-card{max-width:min(236px,82vw);padding:10px 13px}
+    .orbit-badge{width:76px;height:76px}
+    .story-count{font-size:2.7rem}
+    .story-name{font-size:1.72rem}
+    .fee-head .ic{width:42px;height:42px}
+  }
+  @media(max-width:340px){
+    .brand small{display:none}
+    .hero h1{font-size:1.95rem}
+    .portal-chips{grid-template-columns:1fr 1fr;gap:8px}
+    .portal-chip{font-size:.84rem}
+    .fchip{padding:11px 15px;font-size:.88rem}
+    .fchip.big{font-size:.95rem;padding:13px 18px}
+  }
+
+  /* short screens: keep the pinned story on one screen */
+  @media(max-width:760px) and (max-height:720px){
+    .story .phone{--pw:min(190px,50vw)}
+    .story-count{font-size:2.55rem}
+    .story-name{font-size:1.65rem}
+    .story-tags{margin-top:11px}
+    .story-progress{margin-top:10px}
+  }
+  @media(max-width:760px) and (max-height:600px){
+    .story-copy .eyebrow,.story-tags,.story-hint{display:none}
+    .story .phone{--pw:min(160px,44vw)}
+    .story-count{font-size:2.2rem}
+    .story-name{font-size:1.45rem}
+    .story-line{font-size:.92rem}
+  }
+
+
+  /* demo-screen UI scales down with the smaller phone mockups */
+  @media(max-width:760px),(max-height:540px) and (orientation:landscape){
+    .screen-inner{padding:48px 15px 12px;gap:8px}
+    .scr-top{gap:9px}
+    .avatar{width:36px;height:36px;border-radius:12px;font-size:.85rem}
+    .scr-bell{width:32px;height:32px;border-radius:10px}
+    .scr-hello{font-size:.62rem;letter-spacing:.06em;white-space:nowrap}
+    .scr-role{font-size:.87rem;white-space:nowrap}
+    .scr-card{padding:12px;border-radius:16px}
+    .bar{margin-top:9px}
+    .scr-card h4{font-size:.8rem}
+    .scr-card p{font-size:.72rem}
+    .scr-row{padding:9px 11px;gap:10px;border-radius:14px}
+    .scr-row .ic{width:32px;height:32px}
+    .scr-row b{font-size:.8rem}
+    .scr-row span{font-size:.68rem}
+    .scr-grid{gap:10px}
+    .scr-tile{padding:11px;border-radius:15px}
+    .scr-tile svg{width:18px;height:18px;margin-bottom:7px}
+    .scr-tile b{font-size:.78rem}
+    .scr-tile span{font-size:.66rem}
+    .bubble{font-size:.74rem;padding:9px 12px}
+    .scr-nav{padding:9px 6px 2px}
+    .scr-nav svg{width:17px;height:17px}
+    /* story phone is the smallest mockup: scale its screen further */
+    .story .screen-inner{padding:42px 12px 10px;gap:7px}
+    .story .scr-top{gap:7px}
+    .story .avatar{width:30px;height:30px;border-radius:10px;font-size:.76rem}
+    .story .scr-bell{width:27px;height:27px}
+    .story .scr-hello{font-size:.54rem}
+    .story .scr-role{font-size:.74rem}
+    .story .scr-card{padding:10px}
+    .story .bar{margin-top:7px;height:7px}
+    .story .scr-card h4{font-size:.74rem}
+    .story .scr-card p{font-size:.68rem}
+    .story .scr-row{padding:8px 9px;gap:8px}
+    .story .scr-row .ic{width:28px;height:28px}
+    .story .scr-row b{font-size:.74rem}
+    .story .scr-row span{font-size:.64rem}
+    .story .scr-tile{padding:9px}
+    .story .scr-tile svg{width:16px;height:16px;margin-bottom:5px}
+    .story .scr-nav{padding:7px 4px 1px}
+    .story .scr-tile b{font-size:.7rem}
+    .story .scr-tile span{font-size:.62rem}
+    .story .bubble{font-size:.69rem}
+  }
+
+  /* landscape phones */
+  @media(max-height:540px) and (orientation:landscape){
+    .hero{min-height:0;padding:calc(var(--nav-h) + 22px) 0 44px}
+    .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;text-align:left}
+    .hero-inner>div:first-child{display:block}
+    .hero h1{font-size:2.25rem;margin:16px 0 12px}
+    .hero-sub{font-size:1rem}
+    .hero-ctas{flex-wrap:wrap;margin:20px 0 22px}
+    .portal-chips{display:flex;flex-wrap:wrap}
+    .hero .phone{--pw:196px}
+    .float-card{display:none}
+    .orbit-badge{display:none}
+    .portals,.showcase,.features,.demo,.fees{padding:64px 0}
+    .story-grid{grid-template-columns:1fr auto;gap:34px;text-align:left}
+    .story-line{margin-inline:0}
+    .story-tags,.story-progress{justify-content:flex-start}
+    .story-count{font-size:3rem}
+    .story-name{font-size:2.1rem}
+    .story .phone{--pw:min(168px,36svh)}
+    .cf-stage{height:calc(min(210px,38svh) * 2.046 + 26px)}
+    .cf-phone{--pw:min(210px,38svh)}
+  }
+</style>
 </head>
 <body>
 
@@ -425,7 +660,7 @@
     <a class="brand" href="#top" aria-label="Lynx home">
       <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
         <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d488"/><stop offset="1" stop-color="#e8b64c"/></linearGradient></defs>
-        <rect x="2" y="2" width="44" height="44" rx="13" fill="#0b1b3f" stroke="rgba(232,182,76,.5)"/>
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="#05302b" stroke="rgba(232,182,76,.5)"/>
         <path d="M9 24s5.2-9.5 15-9.5S39 24 39 24s-5.2 9.5-15 9.5S9 24 9 24Z" fill="none" stroke="url(#lg)" stroke-width="2.6"/>
         <path d="M24 17.5c2.4 2.6 2.4 10.4 0 13-2.4-2.6-2.4-10.4 0-13Z" fill="url(#lg)"/>
       </svg>
@@ -455,7 +690,7 @@
       <div class="portal-chips" id="portalChips" role="tablist" aria-label="Preview a portal on the phone">
         <button class="portal-chip active" style="--c:#e8b64c" data-portal="0" role="tab" aria-selected="true"><i></i>Principal</button>
         <button class="portal-chip" style="--c:#2dd4bf" data-portal="1" role="tab" aria-selected="false"><i></i>Coordinator</button>
-        <button class="portal-chip" style="--c:#8b7cf6" data-portal="2" role="tab" aria-selected="false"><i></i>Teacher</button>
+        <button class="portal-chip" style="--c:#e0a458" data-portal="2" role="tab" aria-selected="false"><i></i>Teacher</button>
         <button class="portal-chip" style="--c:#34d399" data-portal="3" role="tab" aria-selected="false"><i></i>Parent</button>
       </div>
       <p class="hero-note">Tap a portal — the phone flips. Demo screens, illustrative only.</p>
@@ -464,7 +699,7 @@
     <div class="phone-stage" id="phoneStage">
       <div class="float-card fc-1" style="--c:#2dd4bf"><span class="ic"><svg><use href="#i-send"/></svg></span><span><b>Broadcast sent</b><span>Voice note + attachment</span></span></div>
       <div class="float-card fc-2" style="--c:#e8b64c"><span class="ic"><svg><use href="#i-check"/></svg></span><span><b>Attendance marked</b><span>Register updated</span></span></div>
-      <div class="float-card fc-3" style="--c:#ff8f8f"><span class="ic"><svg><use href="#i-video"/></svg></span><span><b>Live telecast</b><span>Everyone notified</span></span></div>
+      <div class="float-card fc-3" style="--c:#f2b263"><span class="ic"><svg><use href="#i-video"/></svg></span><span><b>Live telecast</b><span>Everyone notified</span></span></div>
       <div class="orbit-badge" aria-hidden="true">
         <svg class="ring" viewBox="0 0 120 120">
           <defs><path id="orbitPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
@@ -508,7 +743,7 @@
         <span><h3>Coordinator</h3><p>Broadcast. Monitor. Approve.</p></span>
         <span class="go"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="portal-row" style="--c:#8b7cf6;--d:2" data-goto="2">
+      <button class="portal-row" style="--c:#e0a458;--d:2" data-goto="2">
         <span class="num">03</span><span class="ic"><svg><use href="#i-pen"/></svg></span>
         <span><h3>Teacher</h3><p>Attendance, diary, marks — done.</p></span>
         <span class="go"><svg><use href="#i-arrow"/></svg></span>
@@ -590,16 +825,16 @@
     <div class="chip-cloud">
       <span class="fchip big reveal" style="--c:#e8b64c;--d:0"><svg><use href="#i-check"/></svg>Attendance</span>
       <span class="fchip reveal" style="--c:#2dd4bf;--d:1"><svg><use href="#i-book"/></svg>Homework &amp; Diary</span>
-      <span class="fchip big reveal" style="--c:#8b7cf6;--d:2"><svg><use href="#i-award"/></svg>Exam &amp; Marksheet</span>
+      <span class="fchip big reveal" style="--c:#e0a458;--d:2"><svg><use href="#i-award"/></svg>Exam &amp; Marksheet</span>
       <span class="fchip reveal" style="--c:#34d399;--d:3"><svg><use href="#i-mic"/></svg>Voice Broadcasts</span>
       <span class="fchip reveal" style="--c:#2dd4bf;--d:0"><svg><use href="#i-clock"/></svg>Timetable</span>
-      <span class="fchip big reveal" style="--c:#ff8f8f;--d:1"><svg><use href="#i-video"/></svg>Live Telecast</span>
+      <span class="fchip big reveal" style="--c:#f2b263;--d:1"><svg><use href="#i-video"/></svg>Live Telecast</span>
       <span class="fchip reveal" style="--c:#e8b64c;--d:2"><svg><use href="#i-spark"/></svg>Lynx Buzz</span>
-      <span class="fchip reveal" style="--c:#8b7cf6;--d:3"><svg><use href="#i-swap"/></svg>Substitutes</span>
+      <span class="fchip reveal" style="--c:#e0a458;--d:3"><svg><use href="#i-swap"/></svg>Substitutes</span>
       <span class="fchip reveal" style="--c:#34d399;--d:0"><svg><use href="#i-form"/></svg>Forms &amp; Polls</span>
       <span class="fchip big reveal" style="--c:#e8b64c;--d:1"><svg><use href="#i-chart"/></svg>Analytics</span>
       <span class="fchip reveal" style="--c:#2dd4bf;--d:2"><svg><use href="#i-bell"/></svg>Announcements</span>
-      <span class="fchip reveal" style="--c:#8b7cf6;--d:3"><svg><use href="#i-bus"/></svg>Transport Crew</span>
+      <span class="fchip reveal" style="--c:#e0a458;--d:3"><svg><use href="#i-bus"/></svg>Transport Crew</span>
       <a class="fchip big reveal" href="#fees" style="--c:#34d399;--d:0"><svg><use href="#i-wallet"/></svg>Fee Management</a>
     </div>
   </div>
@@ -682,7 +917,7 @@
     <div class="foot">
       <a class="brand" href="#top">
         <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
-          <rect x="2" y="2" width="44" height="44" rx="13" fill="#0b1b3f" stroke="rgba(232,182,76,.5)"/>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="#05302b" stroke="rgba(232,182,76,.5)"/>
           <path d="M9 24s5.2-9.5 15-9.5S39 24 39 24s-5.2 9.5-15 9.5S9 24 9 24Z" fill="none" stroke="#e8b64c" stroke-width="2.6"/>
           <path d="M24 17.5c2.4 2.6 2.4 10.4 0 13-2.4-2.6-2.4-10.4 0-13Z" fill="#e8b64c"/>
         </svg>
@@ -707,10 +942,10 @@
   <div class="scr-grid">
     <div class="scr-tile" style="--c:#e8b64c"><svg><use href="#i-chart"/></svg><b>Analytics</b><span>Trends &amp; insights</span></div>
     <div class="scr-tile" style="--c:#2dd4bf"><svg><use href="#i-users"/></svg><b>Allocations</b><span>Classes &amp; staff</span></div>
-    <div class="scr-tile" style="--c:#8b7cf6"><svg><use href="#i-award"/></svg><b>Exams</b><span>Marksheets</span></div>
+    <div class="scr-tile" style="--c:#e0a458"><svg><use href="#i-award"/></svg><b>Exams</b><span>Marksheets</span></div>
     <div class="scr-tile" style="--c:#34d399"><svg><use href="#i-spark"/></svg><b>Lynx Buzz</b><span>School feed</span></div>
   </div>
-  <div class="scr-row" style="--c:#ff8f8f"><span class="ic"><svg><use href="#i-video"/></svg></span><span><b>Live Telecast</b><span>Go live for the school</span></span><span class="chev">&rsaquo;</span></div>
+  <div class="scr-row" style="--c:#f2b263"><span class="ic"><svg><use href="#i-video"/></svg></span><span><b>Live Telecast</b><span>Go live for the school</span></span><span class="chev">&rsaquo;</span></div>
   <nav class="scr-nav"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-chart"/></svg>Reports</span><span><svg><use href="#i-bell"/></svg>Alerts</span><span><svg><use href="#i-grid"/></svg>More</span></nav>
 </div></div></template>
 
@@ -720,14 +955,14 @@
   <div class="bubble voice" style="align-self:stretch;max-width:100%"><span class="play"><svg><use href="#i-play"/></svg></span><span class="wave" aria-hidden="true"><i style="--h:9px;--d:0"></i><i style="--h:17px;--d:1"></i><i style="--h:22px;--d:2"></i><i style="--h:13px;--d:3"></i><i style="--h:19px;--d:4"></i><i style="--h:10px;--d:5"></i><i style="--h:16px;--d:6"></i><i style="--h:21px;--d:7"></i></span><span style="font-size:.72rem;color:var(--faint)">Voice note</span></div>
   <div class="scr-row" style="--c:#2dd4bf"><span class="ic"><svg><use href="#i-book"/></svg></span><span><b>Homework Monitor</b><span>Every class, every section</span></span><span class="chev">&rsaquo;</span></div>
   <div class="scr-row" style="--c:#e8b64c"><span class="ic"><svg><use href="#i-award"/></svg></span><span><b>Exam Approvals</b><span>Publish to parents</span></span><span class="chev">&rsaquo;</span></div>
-  <div class="scr-row" style="--c:#8b7cf6"><span class="ic"><svg><use href="#i-swap"/></svg></span><span><b>Substitutes</b><span>Cover absent teachers</span></span><span class="chev">&rsaquo;</span></div>
+  <div class="scr-row" style="--c:#e0a458"><span class="ic"><svg><use href="#i-swap"/></svg></span><span><b>Substitutes</b><span>Cover absent teachers</span></span><span class="chev">&rsaquo;</span></div>
   <nav class="scr-nav"><span class="on"><svg><use href="#i-home"/></svg>Home</span><span><svg><use href="#i-send"/></svg>Broadcast</span><span><svg><use href="#i-bell"/></svg>Alerts</span><span><svg><use href="#i-grid"/></svg>More</span></nav>
 </div></div></template>
 
 <template data-screen="2"><div class="screen"><div class="screen-inner">
   <div class="scr-top"><span class="avatar violet">T</span><span><span class="scr-hello">Faculty</span><br><span class="scr-role">Teacher Portal</span></span><span class="scr-bell"><svg><use href="#i-bell"/></svg></span></div>
   <div class="scr-card"><h4><svg><use href="#i-check"/></svg> Class Attendance</h4><p>Present, absent, leave — in moments.</p><div class="bar" style="--w:88%"><i></i></div></div>
-  <div class="scr-row" style="--c:#8b7cf6"><span class="ic"><svg><use href="#i-pen"/></svg></span><span><b>Daily Diary</b><span>Homework &amp; class notes</span></span><span class="chev">&rsaquo;</span></div>
+  <div class="scr-row" style="--c:#e0a458"><span class="ic"><svg><use href="#i-pen"/></svg></span><span><b>Daily Diary</b><span>Homework &amp; class notes</span></span><span class="chev">&rsaquo;</span></div>
   <div class="scr-row" style="--c:#e8b64c"><span class="ic"><svg><use href="#i-award"/></svg></span><span><b>Marks Entry</b><span>Subject-wise scores</span></span><span class="chev">&rsaquo;</span></div>
   <div class="scr-row" style="--c:#2dd4bf"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><b>My Timetable</b><span>Periods for today</span></span><span class="chev">&rsaquo;</span></div>
   <div class="bubble me">Diary updated for today&rsquo;s class.</div>
@@ -770,9 +1005,9 @@
   var PORTALS = [
     { name:"Principal",   line:"The whole school, at a glance.",      color:"#e8b64c", tags:["School Pulse","Analytics","Allocations"] },
     { name:"Coordinator", line:"Broadcast. Monitor. Approve.",        color:"#2dd4bf", tags:["Voice Broadcasts","Homework Monitor","Approvals"] },
-    { name:"Teacher",     line:"Attendance, diary, marks — done.",    color:"#8b7cf6", tags:["Class Attendance","Daily Diary","Marks Entry"] },
+    { name:"Teacher",     line:"Attendance, diary, marks — done.",    color:"#e0a458", tags:["Class Attendance","Daily Diary","Marks Entry"] },
     { name:"Parent",      line:"Your child’s day, close to you.",     color:"#34d399", tags:["Attendance Calendar","Homework","Achievements"] },
-    { name:"Buzz & Telecast", line:"School life, live in the app.",   color:"#ff8f8f", tags:[] }
+    { name:"Buzz & Telecast", line:"School life, live in the app.",   color:"#f2b263", tags:[] }
   ];
 
   /* ---------- build phone screens from templates ---------- */
@@ -1001,7 +1236,7 @@
     cfDotsWrap.appendChild(b);
     return b;
   });
-  function cfSpacing(){ return Math.min(335, window.innerWidth * 0.6); }
+  function cfSpacing(){ return Math.min(335, window.innerWidth * (window.innerWidth < 760 ? 0.52 : 0.6)); }
   function renderCf(){
     var n = cfPhones.length, spacing = cfSpacing();
     cfPhones.forEach(function(el, i){
@@ -1096,11 +1331,11 @@
     { pct:64, note:"Term 2 dues are open — parents notified in the app.",
       rows:[["Tuition Fee","₹18,500","Paid","#34d399","i-book"],
             ["Transport Fee","₹4,200","Pending","#e8b64c","i-bus"],
-            ["Activity Fee","₹1,000","Pending","#8b7cf6","i-spark"]] },
+            ["Activity Fee","₹1,000","Pending","#e0a458","i-spark"]] },
     { pct:32, note:"Term 3 fee structure published to parents.",
       rows:[["Tuition Fee","₹18,500","Pending","#e8b64c","i-book"],
             ["Transport Fee","₹4,200","Pending","#2dd4bf","i-bus"],
-            ["Exam Fee","₹750","Upcoming","#8b7cf6","i-receipt"]] }
+            ["Exam Fee","₹750","Upcoming","#e0a458","i-receipt"]] }
   ];
   var feeTabs = Array.prototype.slice.call(document.querySelectorAll(".fee-tab"));
   var feePct = document.getElementById("feePct");
@@ -1117,7 +1352,7 @@
     feeBarFill.style.width = t.pct + "%";
     feeNote.textContent = t.note;
     feeRows.innerHTML = t.rows.map(function(r){
-      var pillColor = r[2] === "Paid" ? "#34d399" : (r[2] === "Upcoming" ? "#8b7cf6" : "#e8b64c");
+      var pillColor = r[2] === "Paid" ? "#34d399" : (r[2] === "Upcoming" ? "#e0a458" : "#e8b64c");
       return '<div class="fee-row" style="--c:' + r[3] + '">' +
         '<span class="ic"><svg><use href="#' + r[4] + '"/></svg></span>' +
         '<span><b>' + r[0] + '</b><span class="pill" style="--c:' + pillColor + '">' + r[2] + '</span></span>' +
