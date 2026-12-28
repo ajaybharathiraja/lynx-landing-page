@@ -10,7 +10,7 @@
 <title>Lynx — One Login. Four Portals.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
 <style>
   /* ================= TOKENS ================= */
   :root{
@@ -979,6 +979,256 @@
     .eyebrow{font-size:.68rem}
   }
 </style>
+
+<style>
+  /* ================= MOBILE FIT + PERFORMANCE =================
+     Slimmer proportions on phones (smaller type, thinner borders and
+     shadows, narrower phone mockups), aligned hero/story stacks, and
+     the expensive paint work switched off on small screens: no
+     backdrop blur, no blurred glow, no infinite float/gradient
+     animation repainting big shadows every frame. */
+  .hero h1 .word{padding-bottom:.3em;margin-bottom:-.3em}
+  .hero h1 .word>span{animation-duration:.65s;animation-delay:calc(var(--i)*55ms + 60ms)}
+  .story-bar i{width:100%;transform:scaleX(0);transform-origin:0 50%}
+
+  @media(max-width:760px){
+    :root{--nav-h:56px}
+    .wrap{width:min(1180px,100% - 36px)}
+    h1,h2,h3{line-height:1.14}
+    .btn{border-width:2px;box-shadow:0 4px 0 var(--ink);font-weight:800}
+    .btn:hover{box-shadow:0 5px 0 var(--ink)}
+    .btn:active{box-shadow:0 1px 0 var(--ink)}
+    .btn,.ghost,.blob{will-change:auto}
+    .grad{animation:none}
+    .eyebrow{border-width:2px;padding:5px 14px 3px;box-shadow:0 3px 0 var(--ink);
+      font-size:.66rem;letter-spacing:.13em;font-weight:800}
+    .ghost{font-size:3.1rem;top:16px;left:6px;-webkit-text-stroke-width:1.5px}
+    .sec-title{font-size:1.92rem;margin:14px 0 10px}
+    .sec-sub{font-size:.97rem}
+    .portals,.showcase,.features,.demo,.fees{padding:62px 0}
+
+    /* nav: slimmer, solid instead of blurred glass */
+    .nav{background:rgba(255,255,255,.97);backdrop-filter:none;border-bottom-width:2.5px}
+    .nav .wrap{gap:12px}
+    .brand{font-size:1.08rem;gap:8px}
+    .brand small{font-size:.5rem}
+    .logo-mark{width:32px;height:32px}
+    .nav .btn{padding:8px 16px;font-size:.88rem;min-height:40px;box-shadow:0 3px 0 var(--ink)}
+
+    /* hero: one centred column, even spacing */
+    .hero{padding:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 22px) 0 48px}
+    .hero-inner{text-align:center}
+    .hero-badge{border-width:2px;box-shadow:0 3px 0 var(--ink);font-size:.74rem;padding:6px 13px}
+    .hero h1{font-size:clamp(1.92rem,9.2vw,2.5rem);line-height:1.24;margin:18px auto 12px;max-width:340px}
+    .hero-sub{font-size:.97rem;max-width:352px;margin-inline:auto;line-height:1.55}
+    .hero-ctas{max-width:360px;gap:10px;margin:22px auto 4px}
+    .hero-ctas .btn{padding:12px 10px;font-size:.92rem;min-height:48px}
+    .hero .phone-stage{padding:80px 0 6px}
+    .hero .phone{--pw:min(248px,66vw)}
+    .float-card{top:4px;max-width:min(248px,80vw);padding:10px 14px;gap:9px;
+      border-width:2px;box-shadow:0 4px 0 var(--ink);border-radius:15px}
+    .fc-1,.fc-2{top:4px}
+    .float-card .ic{width:32px;height:32px}
+    .float-card b,.float-card span{white-space:nowrap}
+    .float-card b{font-size:.8rem}
+    .float-card span{font-size:.7rem}
+    .orbit-badge{display:none}
+    .portal-chips{max-width:360px;gap:9px;margin:16px auto 0}
+    .portal-chip{border-width:2px;box-shadow:0 3px 0 var(--c);min-height:44px;
+      padding:10px 8px;font-size:.88rem;font-weight:800}
+    .portal-chip.active{box-shadow:0 5px 0 var(--ink);transform:translateY(-2px)}
+    .float-card.show{transform:translate(-50%,0) rotate(-1deg)}
+    .hero-note{margin-top:12px;font-size:.78rem;text-align:center}
+    .blob{animation:none;border-width:2.5px}
+    .blob-a{width:128px;height:128px;right:-52px;top:-52px}
+    .blob-b{width:96px;height:96px;left:-48px;bottom:-44px}
+
+    /* phone mockups: slimmer frame, lighter shadow, no blurred glow,
+       no infinite float repaint; screen content compact enough that
+       the bottom nav always sits inside the frame */
+    .phone{border-radius:40px;padding:9px;
+      box-shadow:7px 8px 0 rgba(255,107,87,.85),0 28px 48px -24px rgba(38,33,92,.5),inset 0 0 0 2px rgba(255,255,255,.14)}
+    .screen{inset:9px;border-radius:32px}
+    .phone-glow{display:none}
+    .phone-float{animation:none}
+    .screen-inner{padding:42px 13px 10px;gap:5px}
+    .scr-top{gap:8px}
+    .avatar{width:32px;height:32px;border-radius:11px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+    .scr-bell{width:30px;height:30px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+    .scr-hello{font-size:.6rem;line-height:1.2}
+    .scr-role{font-size:.84rem;line-height:1.2}
+    .scr-card{padding:9px 11px;border-width:2px;border-radius:15px;box-shadow:0 3px 0 var(--ink)}
+    .scr-card p:last-child{margin-top:7px!important}
+    .scr-card h4{font-size:.79rem;line-height:1.25}
+    .scr-card p{font-size:.7rem;line-height:1.45;margin-top:3px}
+    .bar{margin-top:6px;height:6px}
+    .scr-grid{gap:7px}
+    .scr-tile{padding:8px 9px;border-width:2px;border-radius:14px;box-shadow:0 3px 0 var(--ink)}
+    .scr-tile svg{width:14px;height:14px;margin-bottom:4px}
+    .scr-tile b{font-size:.74rem;line-height:1.22}
+    .scr-tile span{display:block;font-size:.62rem;line-height:1.25}
+    .scr-row{padding:7px 9px;gap:8px;border-width:2px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+    .scr-row .ic{width:28px;height:28px;border-radius:9px}
+    .scr-row>span:nth-child(2){min-width:0}
+    .scr-row b{font-size:.74rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .scr-row span{font-size:.63rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bubble{padding:7px 11px;font-size:.72rem;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+    .voice .play{width:26px;height:26px}
+    .pill{border-width:1.5px;padding:2px 9px}
+    .cal{gap:5px;margin-top:9px}
+    .scr-nav{padding:5px;border-width:2px;border-radius:15px;box-shadow:0 3px 0 var(--ink)}
+    .scr-nav span{padding:2px 6px;gap:1px;font-size:.57rem;line-height:1.2}
+    .scr-nav svg{width:16px;height:16px}
+
+    .marquee{padding:13px 0;border-block-width:2.5px}
+    .marquee-track span{font-size:.95rem}
+
+    /* portal rows: slimmer sticker cards */
+    .portal-rows{gap:14px;margin-top:38px}
+    .portal-row{grid-template-columns:46px 1fr 40px;gap:13px;padding:18px 16px;
+      border-width:2px;border-radius:22px;box-shadow:0 5px 0 var(--c)}
+    .portal-row .ic{width:46px;height:46px;border-radius:14px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+    .portal-row .ic svg{width:22px;height:22px}
+    .portal-row h3{font-size:1.24rem;line-height:1.15}
+    .portal-row p{font-size:.9rem;margin-top:2px}
+    .portal-row .go{width:40px;height:40px;border-width:2px}
+    .portal-row:hover{padding-left:16px;box-shadow:0 7px 0 var(--c)}
+
+    /* pinned story: eyebrow, then count + name on one baseline,
+       line and tags full width under them — nothing overlaps */
+    .story-grid{gap:16px}
+    .story-copy .eyebrow{margin-bottom:14px}
+    .story-swap{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;
+      grid-template-areas:"count name" "line line" "tags tags"}
+    .story-count{grid-area:count;font-size:2.55rem;line-height:1}
+    .story-name{grid-area:name;font-size:1.78rem;line-height:1.1;margin:0}
+    .story-line{grid-area:line;font-size:.98rem;margin:7px 0 0;max-width:none}
+    .story-tags{grid-area:tags;margin-top:14px;gap:8px}
+    .story-tags span{border-width:2px;box-shadow:0 3px 0 var(--sc,#FF6B57);
+      padding:6px 12px;font-size:.79rem;font-weight:800}
+    .story-progress{margin-top:15px}
+    .story .phone{--pw:min(228px,60vw)}
+    .story .screen-inner{padding:40px 11px 9px;gap:6px}
+    .story .avatar{width:29px;height:29px}
+    .story .scr-bell{width:26px;height:26px}
+    .story .scr-hello{font-size:.54rem}
+    .story .scr-role{font-size:.72rem}
+    .story .scr-card{padding:8px 9px}
+    .story .scr-tile{padding:7px 8px}
+    .story .scr-card h4{font-size:.72rem}
+    .story .scr-card p{font-size:.66rem}
+    .story .scr-row{padding:7px 8px;gap:8px}
+    .story .scr-row .ic{width:26px;height:26px}
+    .story .scr-row b{font-size:.68rem}
+    .story .scr-row span{font-size:.6rem}
+    .story .scr-tile{padding:8px}
+    .story .scr-tile b{font-size:.68rem}
+    .story .scr-tile span{font-size:.6rem}
+    .story .bubble{font-size:.67rem}
+    .story .scr-nav{padding:5px 4px}
+    .story .scr-nav span{padding:2px 6px}
+
+    /* coverflow */
+    .cf-stage{height:calc(min(248px,66vw) * 2.046 + 24px);margin-top:34px}
+    .cf-phone{--pw:min(248px,66vw)}
+    .cf-label{min-height:60px}
+    .cf-label h3{font-size:1.26rem}
+    .cf-label p{font-size:.93rem}
+    .cf-controls{margin-top:12px}
+    .cf-arrow{width:48px;height:48px;border-width:2px;box-shadow:0 3px 0 var(--ink)}
+
+    /* feature chips */
+    .chip-cloud{gap:9px;margin-top:34px}
+    .fchip{padding:10px 16px;font-size:.9rem;gap:8px;border-width:2px;box-shadow:0 4px 0 var(--c)}
+    .fchip svg{width:18px;height:18px}
+    .fchip.big{font-size:.99rem;padding:12px 19px}
+    .fchip:hover{box-shadow:0 6px 0 var(--c)}
+
+    /* fees + demo */
+    .fees-grid,.demo-grid{gap:34px}
+    .fees h2,.demo h2{font-size:2rem;margin:14px 0 12px}
+    .fees .lead,.demo .lead{font-size:.99rem}
+    .demo-points{gap:11px;margin-top:20px}
+    .demo-points li{font-size:.94rem}
+    .fee-panel,form.demo-form{border-width:2.5px;border-radius:22px;padding:20px 16px}
+    .fee-panel{box-shadow:7px 7px 0 #00B8A9}
+    form.demo-form{box-shadow:7px 7px 0 #FF6B57}
+    .fee-head .ic{width:42px;height:42px;border-width:2px}
+    .fee-tabs{border-width:2px;margin-top:17px}
+    .fee-tab{min-height:42px;font-size:.85rem}
+    .fee-tab.active{border-width:2px}
+    .fee-collect b{font-size:1.55rem}
+    .fee-bar{height:12px}
+    .fee-row{padding:11px 12px;border-width:2px;border-radius:14px}
+    .fee-row .ic{width:35px;height:35px}
+    .fee-note{border-width:2px;font-size:.85rem;padding:12px 13px}
+    .field input,.field select{border-width:2px;border-radius:12px;min-height:50px}
+    .field label{font-size:.81rem}
+
+    /* footer: one left-aligned stack */
+    footer{padding:40px 0 calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .foot{flex-direction:column;align-items:flex-start;gap:14px}
+    .foot-links{margin-left:0;gap:8px 20px}
+    .foot-links a{font-size:.9rem;padding:6px 0}
+    .foot-base{margin-top:26px;font-size:.8rem}
+
+    .reveal{transform:translateY(18px)}
+    .reveal.in{transform:none}
+  }
+
+  /* small phones */
+  @media(max-width:400px){
+    .wrap{width:min(1180px,100% - 32px)}
+    .nav .btn{padding:8px 13px;font-size:.84rem}
+    .hero h1{font-size:1.86rem;max-width:320px}
+    .hero .phone{--pw:min(236px,64vw)}
+    .cf-phone{--pw:min(236px,64vw)}
+    .cf-stage{height:calc(min(236px,64vw) * 2.046 + 24px)}
+    .story-count{font-size:2.25rem}
+    .story-name{font-size:1.58rem}
+    .portal-row{grid-template-columns:42px 1fr 36px;gap:11px;padding:16px 14px}
+    .portal-row .ic{width:42px;height:42px}
+    .portal-row h3{font-size:1.16rem}
+    .portal-row p{font-size:.86rem}
+    .portal-row .go{width:36px;height:36px}
+    .fee-tab{font-size:.81rem}
+    .sec-title{font-size:1.78rem}
+    .fees h2,.demo h2{font-size:1.86rem}
+  }
+
+  /* short screens: keep the pinned story on one screen */
+  @media(max-width:760px) and (max-height:720px){
+    .story .phone{--pw:min(190px,50vw)}
+    .story-count{font-size:2.2rem}
+    .story-name{font-size:1.55rem}
+    .story-tags{margin-top:11px}
+    .story-progress{margin-top:11px}
+  }
+  @media(max-width:760px) and (max-height:600px){
+    .story-copy .eyebrow,.story-tags,.story-hint{display:none}
+    .story .phone{--pw:min(162px,44vw)}
+    .story-count{font-size:1.95rem}
+    .story-name{font-size:1.38rem}
+    .story-line{font-size:.9rem}
+  }
+
+  /* landscape phones keep the two-column layout */
+  @media(max-height:540px) and (orientation:landscape){
+    .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;text-align:left}
+    .hero-inner>div:first-child{display:block}
+    .hero h1{font-size:2.1rem;margin:14px 0 10px;max-width:none}
+    .hero-sub{margin-inline:0}
+    .hero-ctas{margin:18px 0 20px;max-width:none}
+    .portal-chips{display:flex;flex-wrap:wrap;margin:0;max-width:none}
+    .hero .phone-stage{padding:10px 0}
+    .hero .phone{--pw:186px}
+    .float-card,.orbit-badge{display:none}
+    .story-grid{grid-template-columns:1fr auto;gap:32px;text-align:left}
+    .story .phone{--pw:min(162px,36svh)}
+    .cf-stage{height:calc(min(200px,38svh) * 2.046 + 22px)}
+    .cf-phone{--pw:min(200px,38svh)}
+  }
+</style>
 </head>
 <body>
 
@@ -1045,7 +1295,7 @@
     <div>
       <span class="hero-badge"><span class="dot"></span> School Management System</span>
       <h1 id="heroTitle">One login. Four portals. One school, <span class="grad">in sync.</span></h1>
-      <p class="hero-sub"><strong>Principal, Coordinator, Teacher &amp; Parent</strong> — connected in one app.</p>
+      <p class="hero-sub"><strong>Principal, Coordinator, Teacher &amp; Parent</strong><br>connected in one app.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold magnetic" href="#demo">Book a Demo <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost magnetic" href="#story">Watch it flip</a>
@@ -1475,7 +1725,7 @@
       if (!heroPaused && !document.hidden && window.scrollY < window.innerHeight * 0.9){
         setHero((heroIdx + 1) % 4, true);
       }
-    }, 4300);
+    }, 5400);
   }
   chips.forEach(function(c){
     c.addEventListener("click", function(){ setHero(+c.dataset.portal, true); heroAuto(); });
@@ -1489,11 +1739,12 @@
   var floatCards = Array.prototype.slice.call(document.querySelectorAll(".float-card"));
   var fcIdx = 0;
   function cycleCards(){
+    if (document.hidden || window.scrollY > window.innerHeight) return;
     floatCards.forEach(function(c, i){ c.classList.toggle("show", i === fcIdx); });
     fcIdx = (fcIdx + 1) % floatCards.length;
   }
   if (reduced){ floatCards.forEach(function(c){ c.classList.add("show"); }); }
-  else { setTimeout(cycleCards, 900); setInterval(cycleCards, 2800); }
+  else { setTimeout(cycleCards, 900); setInterval(cycleCards, 3600); }
 
   /* ---------- mouse parallax tilt + magnetic buttons ---------- */
   var tiltEl = document.getElementById("phoneTilt");
@@ -1632,7 +1883,7 @@
     if (reduced) return;
     cfTimer = setInterval(function(){
       if (cfVisible && !document.hidden) setCf(cfIdx + 1);
-    }, 4200);
+    }, 5400);
   }
   document.getElementById("cfPrev").addEventListener("click", function(){ setCf(cfIdx - 1); cfAuto(); });
   document.getElementById("cfNext").addEventListener("click", function(){ setCf(cfIdx + 1); cfAuto(); });
@@ -1659,25 +1910,38 @@
   renderCf(); cfAuto();
   window.addEventListener("resize", renderCf);
 
-  /* ---------- scroll engine: hero drift, ghost words, story progress ---------- */
+  /* ---------- scroll engine: hero drift, ghost words, story progress ----------
+     Section offsets are measured once (and on resize/load) so the
+     scroll handler itself does no layout reads — transforms only. */
   var ghosts = Array.prototype.slice.call(document.querySelectorAll("[data-ghost]"));
-  var ticking = false;
+  var ghostData = ghosts.map(function(g){ return { el:g, top:0, h:1 }; });
+  var storyTop = 0, storySpan = 1, ticking = false;
+  function measure(){
+    ghostData.forEach(function(d){
+      d.top = d.el.parentElement.offsetTop;
+      d.h = d.el.parentElement.offsetHeight || 1;
+    });
+    var r = storyRange();
+    storyTop = r.top; storySpan = r.span || 1;
+  }
   function onScroll(){
     var y = window.scrollY, vh = window.innerHeight;
-    if (!reduced){
+    if (!reduced && finePointer && y < vh * 1.2){
       var hp = Math.min(1, y / vh);
       scrollRY = hp * -22;
       scrollTY = hp * 46;
       renderTilt();
-      ghosts.forEach(function(g){
-        var r = g.parentElement.getBoundingClientRect();
-        var p = (vh - r.top) / (vh + r.height);
-        g.style.transform = "translateX(" + (p * -180 + 60) + "px)";
+    }
+    if (!reduced){
+      ghostData.forEach(function(d){
+        var rel = d.top - y;
+        if (rel > vh || rel + d.h < 0) return;
+        var p = (vh - rel) / (vh + d.h);
+        d.el.style.transform = "translateX(" + (p * -180 + 60) + "px)";
       });
     }
-    var r2 = storyRange();
-    var progress = Math.max(0, Math.min(1, (y - r2.top) / r2.span));
-    storyBarFill.style.width = (progress * 100) + "%";
+    var progress = Math.max(0, Math.min(1, (y - storyTop) / storySpan));
+    storyBarFill.style.transform = "scaleX(" + progress + ")";
     var idx = Math.min(3, Math.floor(progress * 4));
     renderStory(idx, true);
     ticking = false;
@@ -1685,6 +1949,9 @@
   window.addEventListener("scroll", function(){
     if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
   }, { passive:true });
+  window.addEventListener("resize", function(){ measure(); onScroll(); }, { passive:true });
+  window.addEventListener("load", function(){ measure(); onScroll(); });
+  measure();
   onScroll();
 
   /* ---------- fee management term preview ---------- */
