@@ -616,6 +616,93 @@
     .cf-phone{--pw:min(210px,38svh)}
   }
 </style>
+
+<style>
+  /* ================= PHONE SCREEN: LIGHT APP VIEW =================
+     The page stays deep teal + gold; the phone mockups now show a
+     bright mint-white app screen so the device pops off the page. */
+  .phone{background:linear-gradient(150deg,#3d4a47,#101b19 40%,#050d0c 75%,#2a3532);
+    box-shadow:0 50px 100px -28px rgba(0,0,0,.85),0 0 0 1px rgba(232,182,76,.45),inset 0 0 0 2px rgba(255,255,255,.07)}
+  .phone::before,.phone::after{background:#46544f}
+  .screen{color:#07332d;
+    background:radial-gradient(340px 240px at 88% -4%,rgba(45,212,191,.28),transparent 65%),
+      linear-gradient(178deg,#f5fcf8,#eaf7f0 55%,#ddf1e6)}
+  .screen::after{content:"9:41";position:absolute;top:14px;left:26px;z-index:5;
+    font-family:"Sora",sans-serif;font-size:.78rem;font-weight:800;color:#07332d}
+  .screen-inner{gap:10px}
+  .scr-hello{color:#5d7f72}
+  .scr-role{color:#07332d}
+  .scr-bell{background:#fff;border:1px solid #dcebe2;box-shadow:0 8px 18px -10px rgba(7,51,45,.35)}
+  .scr-bell svg{color:#0a6e5c}
+  .scr-bell::after{background:#e8a51c;box-shadow:0 0 0 2px #fff}
+  .scr-card{background:#fff;border:1px solid #dcebe2;box-shadow:0 14px 28px -18px rgba(7,51,45,.35)}
+  .scr-card h4{color:#07332d}
+  .scr-card h4 svg{color:#b07d1e}
+  .scr-card p{color:#527468}
+  .bar{background:#e2efe7}
+  .scr-row{background:#fff;border:1px solid #dcebe2;box-shadow:0 10px 22px -16px rgba(7,51,45,.35)}
+  .scr-row .ic{background:color-mix(in srgb,var(--c,var(--gold)) 20%,#fff);color:color-mix(in srgb,var(--c,var(--gold)) 58%,#07332d)}
+  .scr-row b{color:#07332d}
+  .scr-row span{color:#527468}
+  .scr-row .chev{color:#9db8ab}
+  .scr-tile{padding:12px;border:1px solid color-mix(in srgb,var(--c) 34%,#fff);
+    background:linear-gradient(160deg,color-mix(in srgb,var(--c) 26%,#fff),#fff)}
+  .scr-tile svg{margin-bottom:7px;color:color-mix(in srgb,var(--c) 58%,#07332d)}
+  .scr-tile b{color:#07332d}
+  .scr-tile span{color:#527468}
+  .pill{background:color-mix(in srgb,var(--c,var(--gold)) 24%,#fff);color:color-mix(in srgb,var(--c,var(--gold)) 52%,#07332d)}
+  .bubble{background:#fff;border:1px solid #dcebe2;color:#14532d;box-shadow:0 10px 22px -16px rgba(7,51,45,.35)}
+  .bubble.me{background:linear-gradient(130deg,#0a6e5c,#07332d);border-color:transparent;color:#f2fbf6}
+  .wave i{background:#0a9d84}
+  .cal i{background:#e3efe8}
+  .cal i::after{background:#b9d2c6}
+  .cal i.on{background:#c9f0dc} .cal i.on::after{background:#0e9f6e}
+  .live-dot{color:#d92d20}
+  .scr-nav{border:1px solid #dcebe2;border-radius:20px;padding:7px 6px;
+    background:rgba(255,255,255,.94);box-shadow:0 16px 30px -18px rgba(7,51,45,.45)}
+  .scr-nav span{color:#6b8a7f;padding:4px 10px;border-radius:12px}
+  .scr-nav span.on{color:#07332d;background:#ffe9b8}
+  /* compact enough that the bottom nav stays inside the frame */
+  @media(min-width:761px) and (min-height:541px){
+    .screen-inner{padding:46px 17px 12px;gap:9px}
+    .avatar{width:38px;height:38px}
+    .scr-card{padding:13px}
+    .scr-card p{margin-top:3px}
+    .bar{margin-top:9px;height:7px}
+    .scr-row{padding:9px 12px}
+    .scr-row .ic{width:33px;height:33px}
+    .scr-grid{gap:9px}
+    .scr-tile{padding:11px}
+    .bubble{padding:9px 12px}
+    /* story phone is smaller: scale its screen further */
+    .story .screen-inner{padding:42px 13px 10px;gap:7px}
+    .story .avatar{width:32px;height:32px;border-radius:11px;font-size:.8rem}
+    .story .scr-bell{width:30px;height:30px}
+    .story .scr-hello{font-size:.6rem}
+    .story .scr-role{font-size:.82rem}
+    .story .scr-card{padding:11px}
+    .story .scr-card h4{font-size:.8rem}
+    .story .scr-card p{font-size:.72rem}
+    .story .scr-row{padding:8px 10px;gap:9px}
+    .story .scr-row .ic{width:29px;height:29px}
+    .story .scr-row b{font-size:.79rem}
+    .story .scr-row span{font-size:.68rem}
+    .story .scr-tile{padding:9px}
+    .story .scr-tile svg{width:17px;height:17px;margin-bottom:5px}
+    .story .scr-tile b{font-size:.76rem}
+    .story .scr-tile span{font-size:.66rem}
+    .story .bubble{font-size:.73rem}
+    .story .scr-nav{padding:6px 5px}
+    .story .scr-nav span{padding:3px 8px}
+    .story .scr-nav svg{width:17px;height:17px}
+  }
+  @media(max-width:760px){
+    .screen-inner{gap:8px}
+    .screen::after{top:12px;left:22px;font-size:.72rem}
+    .scr-nav{padding:7px 5px;border-radius:17px}
+    .scr-nav span{padding:4px 8px}
+  }
+</style>
 </head>
 <body>
 
@@ -952,7 +1039,7 @@
 <template data-screen="1"><div class="screen"><div class="screen-inner">
   <div class="scr-top"><span class="avatar teal">C</span><span><span class="scr-hello">Academic</span><br><span class="scr-role">Coordinator Portal</span></span><span class="scr-bell"><svg><use href="#i-bell"/></svg></span></div>
   <div class="scr-card"><h4><svg><use href="#i-send"/></svg> Message Parents</h4><p>Standards &amp; sections — text, voice, attachments.</p><p style="margin-top:10px"><span class="pill" style="--c:#2dd4bf">Wing broadcast</span></p></div>
-  <div class="bubble voice" style="align-self:stretch;max-width:100%"><span class="play"><svg><use href="#i-play"/></svg></span><span class="wave" aria-hidden="true"><i style="--h:9px;--d:0"></i><i style="--h:17px;--d:1"></i><i style="--h:22px;--d:2"></i><i style="--h:13px;--d:3"></i><i style="--h:19px;--d:4"></i><i style="--h:10px;--d:5"></i><i style="--h:16px;--d:6"></i><i style="--h:21px;--d:7"></i></span><span style="font-size:.72rem;color:var(--faint)">Voice note</span></div>
+  <div class="bubble voice" style="align-self:stretch;max-width:100%"><span class="play"><svg><use href="#i-play"/></svg></span><span class="wave" aria-hidden="true"><i style="--h:9px;--d:0"></i><i style="--h:17px;--d:1"></i><i style="--h:22px;--d:2"></i><i style="--h:13px;--d:3"></i><i style="--h:19px;--d:4"></i><i style="--h:10px;--d:5"></i><i style="--h:16px;--d:6"></i><i style="--h:21px;--d:7"></i></span><span style="font-size:.72rem;color:#527468">Voice note</span></div>
   <div class="scr-row" style="--c:#2dd4bf"><span class="ic"><svg><use href="#i-book"/></svg></span><span><b>Homework Monitor</b><span>Every class, every section</span></span><span class="chev">&rsaquo;</span></div>
   <div class="scr-row" style="--c:#e8b64c"><span class="ic"><svg><use href="#i-award"/></svg></span><span><b>Exam Approvals</b><span>Publish to parents</span></span><span class="chev">&rsaquo;</span></div>
   <div class="scr-row" style="--c:#e0a458"><span class="ic"><svg><use href="#i-swap"/></svg></span><span><b>Substitutes</b><span>Cover absent teachers</span></span><span class="chev">&rsaquo;</span></div>
