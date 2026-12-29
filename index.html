@@ -16,7 +16,7 @@ html[data-theme="playful"]{--bg:#eaf6ff;--surface:#fff;--soft:#ffeef6;--sky:#d9f
 html[data-theme="professional"] h1,html[data-theme="professional"] h2,html[data-theme="midnight"] h1,html[data-theme="midnight"] h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em}
 html[data-theme="playful"] .usp:nth-child(1){border-top-color:#e8437f}html[data-theme="playful"] .usp:nth-child(2){border-top-color:#00a896}html[data-theme="playful"] .usp:nth-child(3){border-top-color:#ffb703}html[data-theme="playful"] .usp:nth-child(4){border-top-color:#6c4bd8}
 .theme-fab{position:fixed;left:16px;bottom:16px;z-index:80;display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--head);border:1px solid var(--line);border-radius:99px;padding:11px 17px;font:700 14px Inter;cursor:pointer;box-shadow:0 12px 30px var(--shadow)}
-.theme-panel{position:fixed;left:16px;bottom:70px;z-index:80;width:250px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 50px var(--shadow);padding:14px;display:none}
+.theme-panel{position:fixed;left:16px;bottom:76px;z-index:9999;width:250px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 22px 50px var(--shadow);padding:14px;display:none}
 .theme-panel.open{display:block}.theme-panel h4{color:var(--head);font-size:14px;margin:2px 4px 10px}
 .theme-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:11px;padding:10px;cursor:pointer;font:600 14px Inter;color:var(--ink)}
 .theme-opt:hover{background:var(--soft)}.theme-opt.on{border-color:var(--blue);background:var(--soft)}
@@ -280,7 +280,7 @@ copyBtn.onclick=async()=>{try{await navigator.clipboard.writeText(summaryText.te
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<button class="theme-fab" id="themeFab" aria-haspopup="true" aria-expanded="false">🎨 Theme</button>
+<button class="theme-fab" id="themeFab" aria-haspopup="true" aria-expanded="false" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;background:#06283d;color:#fff;border:2px solid #00a9a5;border-radius:99px;padding:13px 20px;font:800 15px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 34px rgba(6,40,61,.35)">🎨 Theme</button>
 <div class="theme-panel" id="themePanel" role="menu" aria-label="Choose a theme"><h4>Choose a theme</h4>
 <button class="theme-opt" data-set-theme="corporate"><span class="sw" style="background:linear-gradient(135deg,#fff 50%,#0077b6 50%)"></span><span>Corporate Blue<small>White page · navy phone</small></span></button>
 <button class="theme-opt" data-set-theme="midnight"><span class="sw" style="background:linear-gradient(135deg,#052e2a 50%,#d9a441 50%)"></span><span>Midnight Teal<small>Deep teal page · ivory phone</small></span></button>
