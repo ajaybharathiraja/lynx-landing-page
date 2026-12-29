@@ -10,6 +10,7 @@
   (function(){
     try{
       var savedTheme = window.localStorage.getItem("lynx-theme");
+      if (!savedTheme){ savedTheme = "corporate"; }
       if (savedTheme === "premium" || savedTheme === "professional" || savedTheme === "corporate"){
         document.documentElement.setAttribute("data-theme", savedTheme);
         document.querySelector('meta[name="theme-color"]').setAttribute("content", savedTheme === "premium" ? "#04211F" : (savedTheme === "corporate" ? "#FFFFFF" : "#FAF8F3"));
@@ -23,7 +24,7 @@
 <title>Lynx — One Login. Four Portals.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   /* ================= TOKENS ================= */
   :root{
@@ -2240,6 +2241,92 @@
     html[data-theme="corporate"] .scr-nav{border-width:1px;box-shadow:none}
     html[data-theme="corporate"] .theme-btn{border-width:1px;box-shadow:0 16px 32px -20px rgba(10,42,74,.55)}
     html[data-theme="corporate"] .theme-panel{border-width:1px;box-shadow:0 26px 52px -30px rgba(10,42,74,.55)}
+  }
+
+  /* ===== ENTERPRISE REWORK: Professional + Corporate Blue (29 Dec 2026) ===== */
+  html[data-theme="professional"],html[data-theme="corporate"]{--ent-ink:#0a2540;--ent-muted:#4a5b70;--ent-line:#e3eaf2;--ent-radius:18px}
+  html[data-theme="corporate"]{--ent-accent:#0066cc;--ent-accent2:#00a3a3;--ent-soft:#f4f8fc}
+  html[data-theme="professional"]{--ent-accent:#0b3b6e;--ent-accent2:#b8912f;--ent-soft:#faf7f0}
+  html[data-theme="professional"] body,html[data-theme="corporate"] body{font-family:"Inter",system-ui,sans-serif;color:var(--ent-ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  html[data-theme="corporate"] h1,html[data-theme="corporate"] h2,html[data-theme="corporate"] h3,html[data-theme="corporate"] .display{font-family:"Inter",system-ui,sans-serif;letter-spacing:-.032em;font-weight:800}
+  html[data-theme="professional"] h1,html[data-theme="professional"] h2{letter-spacing:-.015em}
+  html[data-theme="professional"] h1,html[data-theme="corporate"] h1{font-size:clamp(2.55rem,5.6vw,4.35rem);line-height:1.04;margin:22px 0 18px}
+  html[data-theme="professional"] h2,html[data-theme="corporate"] h2{font-size:clamp(2rem,4.4vw,3.15rem);line-height:1.1}
+  html[data-theme="professional"] .wrap,html[data-theme="corporate"] .wrap{width:min(1160px,100% - 48px)}
+  /* Nav: slim enterprise bar */
+  html[data-theme="professional"] .nav,html[data-theme="corporate"] .nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--ent-line);box-shadow:0 1px 0 rgba(10,37,64,.02)}
+  html[data-theme="professional"] .nav-links a,html[data-theme="corporate"] .nav-links a{font-family:"Inter",sans-serif;font-weight:600;font-size:.93rem;letter-spacing:0}
+  html[data-theme="professional"] .brand,html[data-theme="corporate"] .brand{font-family:"Inter",sans-serif;font-weight:800;letter-spacing:-.02em}
+  /* Hero */
+  html[data-theme="professional"] .hero,html[data-theme="corporate"] .hero{padding:calc(var(--nav-h) + 64px) 0 96px}
+  html[data-theme="corporate"] .hero{background:linear-gradient(180deg,#fff 0%,#f2f7fc 78%,#eaf2f9 100%)}
+  html[data-theme="professional"] .hero{background:linear-gradient(180deg,#fffdf8 0%,#faf7f0 80%,#f4eee1 100%)}
+  html[data-theme="professional"] .blob,html[data-theme="corporate"] .blob{opacity:.35;filter:blur(70px)}
+  html[data-theme="professional"] .hero-sub,html[data-theme="corporate"] .hero-sub{font-size:1.14rem;line-height:1.65;color:var(--ent-muted);max-width:560px}
+  html[data-theme="professional"] .hero-badge,html[data-theme="corporate"] .hero-badge{font-family:"Inter",sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.01em;background:#fff;border:1px solid var(--ent-line);box-shadow:0 6px 18px -10px rgba(10,37,64,.25)}
+  html[data-theme="professional"] .eyebrow,html[data-theme="corporate"] .eyebrow{font-family:"Inter",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--ent-accent)}
+  /* Buttons: enterprise pill, restrained shadow */
+  html[data-theme="professional"] .btn,html[data-theme="corporate"] .btn{font-family:"Inter",sans-serif;font-weight:600;font-size:.98rem;padding:14px 28px;border-radius:12px;box-shadow:0 10px 24px -12px rgba(10,37,64,.45);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+  html[data-theme="professional"] .btn:hover,html[data-theme="corporate"] .btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(10,37,64,.5)}
+  html[data-theme="corporate"] .btn-gold{background:linear-gradient(120deg,#0077e6,#005bb5)}
+  html[data-theme="professional"] .btn-gold{background:linear-gradient(120deg,#0d4478,#082c52)}
+  html[data-theme="professional"] .btn-ghost,html[data-theme="corporate"] .btn-ghost{background:#fff;border:1px solid var(--ent-line);color:var(--ent-ink);box-shadow:none}
+  html[data-theme="professional"] .portal-chip,html[data-theme="corporate"] .portal-chip{font-family:"Inter",sans-serif;font-weight:600;border-radius:999px;background:#fff;border:1px solid var(--ent-line);box-shadow:none}
+  html[data-theme="corporate"] .portal-chip.active{background:#0a2540;color:#fff;border-color:#0a2540}
+  html[data-theme="professional"] .portal-chip.active{background:#0b3b6e;color:#fff;border-color:#0b3b6e}
+  /* Phone: dark contrasting, refined frame */
+  html[data-theme="professional"] .phone,html[data-theme="corporate"] .phone{border-radius:44px;box-shadow:0 60px 110px -38px rgba(10,37,64,.55),0 0 0 1px rgba(10,37,64,.18)}
+  html[data-theme="professional"] .float-card,html[data-theme="corporate"] .float-card{background:rgba(255,255,255,.96);border:1px solid var(--ent-line);border-radius:16px;box-shadow:0 24px 48px -22px rgba(10,37,64,.4);font-family:"Inter",sans-serif}
+  /* Section rhythm */
+  html[data-theme="professional"] .portals,html[data-theme="corporate"] .portals,
+  html[data-theme="professional"] .features,html[data-theme="corporate"] .features,
+  html[data-theme="professional"] .fees,html[data-theme="corporate"] .fees,
+  html[data-theme="professional"] .demo,html[data-theme="corporate"] .demo{padding:104px 0}
+  html[data-theme="corporate"] .portals,html[data-theme="corporate"] .fees{background:#fff}
+  html[data-theme="corporate"] .features,html[data-theme="corporate"] .demo{background:var(--ent-soft)}
+  html[data-theme="professional"] .portals,html[data-theme="professional"] .fees{background:#fffdf8}
+  html[data-theme="professional"] .features,html[data-theme="professional"] .demo{background:var(--ent-soft)}
+  html[data-theme="professional"] .sec-sub,html[data-theme="corporate"] .sec-sub{color:var(--ent-muted);font-size:1.08rem;line-height:1.65;max-width:600px}
+  html[data-theme="professional"] .ghost,html[data-theme="corporate"] .ghost{opacity:.05}
+  /* Portal rows as enterprise list cards */
+  html[data-theme="professional"] .portal-row,html[data-theme="corporate"] .portal-row{background:#fff;border:1px solid var(--ent-line);border-radius:var(--ent-radius);margin-bottom:14px;padding:30px 28px;box-shadow:0 8px 24px -18px rgba(10,37,64,.35);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  html[data-theme="professional"] .portal-row:hover,html[data-theme="corporate"] .portal-row:hover{transform:translateY(-3px);border-color:#c9d8e8;box-shadow:0 22px 42px -22px rgba(10,37,64,.4)}
+  html[data-theme="professional"] .portal-row p,html[data-theme="corporate"] .portal-row p{color:var(--ent-muted);line-height:1.6}
+  html[data-theme="professional"] .portal-row .num,html[data-theme="corporate"] .portal-row .num{font-family:"Inter",sans-serif;font-weight:700;color:var(--ent-accent);opacity:.55}
+  /* Feature chips -> clean tiles */
+  html[data-theme="professional"] .fchip,html[data-theme="corporate"] .fchip{font-family:"Inter",sans-serif;font-weight:600;font-size:.96rem;background:#fff;border:1px solid var(--ent-line);border-radius:14px;padding:15px 22px;box-shadow:0 6px 18px -14px rgba(10,37,64,.4);transition:transform .25s ease,border-color .25s ease}
+  html[data-theme="professional"] .fchip:hover,html[data-theme="corporate"] .fchip:hover{transform:translateY(-3px);border-color:#c9d8e8}
+  /* Marquee: quiet enterprise band */
+  html[data-theme="corporate"] .marquee{background:#0a2540;border-block:none;padding:18px 0}
+  html[data-theme="professional"] .marquee{background:#0b2c4f;border-block:none;padding:18px 0}
+  html[data-theme="professional"] .marquee-track span,html[data-theme="corporate"] .marquee-track span{font-family:"Inter",sans-serif;font-weight:600;letter-spacing:.02em;color:#dbe7f4}
+  /* Panels + form */
+  html[data-theme="professional"] .fee-panel,html[data-theme="corporate"] .fee-panel,
+  html[data-theme="professional"] form.demo-form,html[data-theme="corporate"] form.demo-form{background:#fff;border:1px solid var(--ent-line);border-radius:22px;box-shadow:0 34px 70px -36px rgba(10,37,64,.45)}
+  html[data-theme="professional"] .field input,html[data-theme="corporate"] .field input,
+  html[data-theme="professional"] .field select,html[data-theme="corporate"] .field select{font-family:"Inter",sans-serif;border:1px solid var(--ent-line);border-radius:12px;background:#fbfcfe}
+  html[data-theme="professional"] .field label,html[data-theme="corporate"] .field label{font-family:"Inter",sans-serif;font-weight:600;font-size:.88rem}
+  /* Footer */
+  html[data-theme="corporate"] footer{background:#071c33;border-top:none;color:#c7d6e6}
+  html[data-theme="professional"] footer{background:#0a2748;border-top:none;color:#d8e2ee}
+  html[data-theme="professional"] footer .brand,html[data-theme="corporate"] footer .brand{color:#fff}
+  html[data-theme="professional"] .foot p,html[data-theme="corporate"] .foot p{color:#9db4cc}
+  html[data-theme="professional"] .foot-links a,html[data-theme="corporate"] .foot-links a{font-family:"Inter",sans-serif;font-weight:500;color:#c7d6e6}
+  html[data-theme="professional"] .foot-base,html[data-theme="corporate"] .foot-base{border-top:1px solid rgba(255,255,255,.12);color:#8aa3bc}
+  /* Theme button/panel enterprise */
+  html[data-theme="professional"] .theme-btn,html[data-theme="corporate"] .theme-btn{font-family:"Inter",sans-serif;font-weight:600;background:#fff;border:1px solid var(--ent-line);box-shadow:0 18px 36px -20px rgba(10,37,64,.5)}
+  html[data-theme="professional"] .theme-panel,html[data-theme="corporate"] .theme-panel{font-family:"Inter",sans-serif;border:1px solid var(--ent-line);border-radius:20px;box-shadow:0 34px 70px -32px rgba(10,37,64,.55)}
+  @media (max-width:720px){
+    html[data-theme="professional"] .wrap,html[data-theme="corporate"] .wrap{width:min(1160px,100% - 36px)}
+    html[data-theme="professional"] .hero,html[data-theme="corporate"] .hero{padding:calc(var(--nav-h) + 34px) 0 64px}
+    html[data-theme="professional"] h1,html[data-theme="corporate"] h1{font-size:clamp(2.15rem,9.5vw,2.7rem)}
+    html[data-theme="professional"] .portals,html[data-theme="corporate"] .portals,
+    html[data-theme="professional"] .features,html[data-theme="corporate"] .features,
+    html[data-theme="professional"] .fees,html[data-theme="corporate"] .fees,
+    html[data-theme="professional"] .demo,html[data-theme="corporate"] .demo{padding:68px 0}
+    html[data-theme="professional"] .portal-row,html[data-theme="corporate"] .portal-row{padding:22px 18px}
+    html[data-theme="professional"] .blob,html[data-theme="corporate"] .blob{display:none}
+    html[data-theme="professional"] .nav,html[data-theme="corporate"] .nav{backdrop-filter:none}
   }
 </style>
 </head>
